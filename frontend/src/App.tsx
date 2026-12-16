@@ -138,14 +138,23 @@ export default function App({
       stock: p.quantity,
       status: p.quantity <= p.minimumQuantity ? "Estoque baixo" : "Disponível",
     }))
-  const routers = routerData.map((r) => ({
-    id: r.id,
-    model: r.model,
-    asset: r.assetNumber,
-    serial: r.serialNumber,
-    mac: r.mac,
-    status: r.status === "IN_STOCK" ? "Estoque" : "Fora de estoque",
-  }))
+  const pending = pendingReturns(routerData, movements)
+  const holders = new Map(pending.map((p) => [p.router.id, p]))
+  const routers = routerData.map((r) => {
+    const holder = holders.get(r.id)
+    return {
+      id: r.id,
+      model: r.model,
+      asset: r.assetNumber,
+      serial: r.serialNumber,
+      mac: r.mac,
+      status: r.status === "IN_STOCK" ? "Estoque" : "Fora de estoque",
+      technician: holder?.technicianName ?? undefined,
+      since: holder?.since
+        ? new Date(holder.since).toLocaleDateString("pt-BR")
+        : undefined,
+    }
+  })
   const technicians = technicianData.map((t) => ({
     id: t.id,
     name: t.name,
@@ -402,7 +411,7 @@ export default function App({
             selectItem={movement.selectItem}
             changeQuantity={movement.changeQuantity}
             setQuantity={movement.setQuantity}
-            pending={pendingReturns(routerData, movements)}
+            pending={pending}
             removeItem={movement.removeItem}
             setClientCode={movement.setClientCode}
             totalUnits={movement.totalUnits}

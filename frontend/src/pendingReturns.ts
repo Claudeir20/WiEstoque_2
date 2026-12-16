@@ -5,7 +5,12 @@ export function pendingReturns(routers: Router[], movements: Movement[]) {
     const history = movements.filter(m => m.items.some(i => i.routerId === router.id)).sort((a,b) => b.date.localeCompare(a.date))
     const latest = history[0]
     const tied = latest && history.filter(m => m.date === latest.date)
-    const technicianId = latest?.type === "WITHDRAWAL" && tied?.every(m => m.type === latest.type && m.technicianId === latest.technicianId) ? latest.technicianId : null
-    return { router, technicianId }
+    const identified = latest?.type === "WITHDRAWAL" && tied?.every(m => m.type === latest.type && m.technicianId === latest.technicianId)
+    return {
+      router,
+      technicianId: identified ? latest.technicianId : null,
+      technicianName: identified ? latest.technicianName : null,
+      since: identified ? latest.date : null,
+    }
   })
 }

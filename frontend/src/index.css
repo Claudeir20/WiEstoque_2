@@ -823,6 +823,7 @@ tbody tr:hover {
 .removal-button { color: #9f1239; }
 .removal-button:disabled { opacity: .5; cursor: not-allowed; }
 .removal-hint { display: block; margin-top: 5px; color: var(--color-muted); }
+.router-holder { display: block; margin-top: 5px; color: var(--color-muted); }
 .removal-dialog { width: min(480px, calc(100% - 32px)); padding: 24px; max-height: 90vh; overflow: auto; }
 .removal-dialog::backdrop { background: #0006; }
 .removal-dialog p { margin: 16px 0; line-height: 1.5; }
