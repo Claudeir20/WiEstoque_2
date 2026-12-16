@@ -10,6 +10,8 @@ export type RouterRow = {
   serial: string
   mac: string
   status: string
+  technician?: string
+  since?: string
 }
 export default function RoutersView({
   routers,
@@ -36,9 +38,9 @@ export default function RoutersView({
     (r) =>
       (!status || r.status === status) &&
       (!model || r.model === model) &&
-      (fold(`${r.model} ${r.asset} ${r.serial} ${r.mac}`).includes(
-        fold(search.trim()),
-      ) ||
+      (fold(
+        `${r.model} ${r.asset} ${r.serial} ${r.mac} ${r.technician ?? ""}`,
+      ).includes(fold(search.trim())) ||
         (!!search.trim() &&
           r.mac
             .replace(/[:.-]/g, "")
@@ -91,7 +93,7 @@ export default function RoutersView({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Modelo, patrimônio, série ou MAC"
+            placeholder="Modelo, patrimônio, série, MAC ou técnico"
           />
         </label>
         <label className="field">
@@ -157,6 +159,13 @@ export default function RoutersView({
                     >
                       {router.status}
                     </Badge>
+                    {router.status !== "Estoque" && (
+                      <small className="router-holder">
+                        {router.technician
+                          ? `Com ${router.technician} desde ${router.since}`
+                          : "Técnico não identificado"}
+                      </small>
+                    )}
                   </td>
                   <td>
                     <button
