@@ -191,9 +191,18 @@ export default function MovementView(props: MovementProps) {
           </fieldset>
 
           <label className="field">
-            <span>Observação</span>
+            <span>
+              {props.movementType === "Devolução"
+                ? "Motivo da devolução"
+                : "Observação"}
+            </span>
             <textarea
               disabled={props.saving}
+              placeholder={
+                props.movementType === "Devolução"
+                  ? "Ex.: cliente cancelou, equipamento com defeito, sobrou da instalação"
+                  : undefined
+              }
               maxLength={props.movementType === "Entrada" ? 200 : 255}
               rows={3}
               value={props.note}

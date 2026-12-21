@@ -12,7 +12,7 @@ import EditProductDialog from "./dialogs/EditProductDialog"
 import EditTechnicianDialog from "./dialogs/EditTechnicianDialog"
 import Registration from "./dialogs/Registration"
 import RemovalDialog, { type RemovalTarget } from "./dialogs/RemovalDialog"
-import { pendingReturns } from "./pendingReturns"
+import { lastReturns, pendingReturns } from "./pendingReturns"
 import type { View } from "./types"
 import { useMovementForm } from "./useMovementForm"
 import Dashboard from "./views/Dashboard"
@@ -140,8 +140,10 @@ export default function App({
     }))
   const pending = pendingReturns(routerData, movements)
   const holders = new Map(pending.map((p) => [p.router.id, p]))
+  const returns = lastReturns(routerData, movements)
   const routers = routerData.map((r) => {
     const holder = holders.get(r.id)
+    const lastReturn = returns.get(r.id)
     return {
       id: r.id,
       model: r.model,
@@ -153,6 +155,11 @@ export default function App({
       since: holder?.since
         ? new Date(holder.since).toLocaleDateString("pt-BR")
         : undefined,
+      returnedBy: lastReturn?.technicianName,
+      returnedAt: lastReturn
+        ? new Date(lastReturn.date).toLocaleDateString("pt-BR")
+        : undefined,
+      returnReason: lastReturn?.reason,
     }
   })
   const technicians = technicianData.map((t) => ({

@@ -14,3 +14,12 @@ export function pendingReturns(routers: Router[], movements: Movement[]) {
     }
   })
 }
+
+export function lastReturns(routers: Router[], movements: Movement[]) {
+  const result = new Map<string, { technicianName: string; date: string; reason: string }>()
+  for (const router of routers.filter(r => r.status === "IN_STOCK")) {
+    const latest = movements.filter(m => m.items.some(i => i.routerId === router.id)).sort((a,b) => b.date.localeCompare(a.date))[0]
+    if (latest?.type === "RETURN") result.set(router.id, { technicianName: latest.technicianName, date: latest.date, reason: latest.observation?.trim() || "" })
+  }
+  return result
+}
