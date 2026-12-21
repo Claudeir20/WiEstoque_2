@@ -12,6 +12,9 @@ export type RouterRow = {
   status: string
   technician?: string
   since?: string
+  returnedBy?: string
+  returnedAt?: string
+  returnReason?: string
 }
 export default function RoutersView({
   routers,
@@ -164,6 +167,12 @@ export default function RoutersView({
                         {router.technician
                           ? `Com ${router.technician} desde ${router.since}`
                           : "Técnico não identificado"}
+                      </small>
+                    )}
+                    {router.status === "Estoque" && router.returnedBy && (
+                      <small className="router-holder">
+                        Devolvido por {router.returnedBy} em {router.returnedAt}
+                        {router.returnReason && `: ${router.returnReason}`}
                       </small>
                     )}
                   </td>

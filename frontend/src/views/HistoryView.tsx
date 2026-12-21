@@ -77,6 +77,7 @@ export default function HistoryView({
       quantity: i.quantity,
       category: i.type === "PRODUCT" ? "Material" : "Roteador",
     })),
+    observation: m.observation?.trim() || "",
     status: "Concluída",
   }))
   const summaryPage = usePagination(summary, JSON.stringify(filters))
@@ -102,6 +103,7 @@ export default function HistoryView({
                 Categoria: i.type === "PRODUCT" ? "Material" : "Roteador",
                 Item: itemLabel(i),
                 Quantidade: i.quantity,
+                Observação: m.observation?.trim() || "",
                 Status: "Concluída",
               })),
             )}
@@ -326,6 +328,7 @@ export default function HistoryView({
                 <th>Técnico</th>
                 <th>Tipo</th>
                 <th>Itens</th>
+                <th>Observação</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -353,6 +356,9 @@ export default function HistoryView({
                         </li>
                       ))}
                     </ul>
+                  </td>
+                  <td className="history-observation">
+                    {row.observation || "—"}
                   </td>
                   <td>
                     <Badge tone="success">{row.status}</Badge>

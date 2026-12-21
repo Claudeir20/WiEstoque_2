@@ -198,7 +198,7 @@ export function useMovementForm({
       type === "Saída"
         ? "Saída para instalação"
         : type === "Devolução"
-          ? "Devolução após atendimento"
+          ? ""
           : "Compra para reposição do estoque",
     )
     setItems([])
