@@ -6,6 +6,8 @@ import dev.mota.stock_manager.validation.RouterIdentifiers;
 import dev.mota.stock_manager.dto.CreateRouterRequest;
 import dev.mota.stock_manager.dto.response.RouterResponse;
 import dev.mota.stock_manager.entity.Router;
+import dev.mota.stock_manager.enums.MovementType;
+import dev.mota.stock_manager.enums.Status;
 import dev.mota.stock_manager.mapper.RouterMapper;
 import dev.mota.stock_manager.repository.RouterRepository;
 import dev.mota.stock_manager.repository.MovementItemRepository;
@@ -72,5 +74,18 @@ public class RouterService {
         Router item = routerRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Roteador não encontrado."));
         item.archive();
+    }
+
+    @Transactional
+    public void linkClient(UUID id, String clientCode) {
+        Router router = routerRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Roteador não encontrado."));
+        if (router.getStatus() != Status.OUT_OF_STOCK) {
+            throw new IllegalArgumentException("Só é possível vincular cliente a um roteador fora do estoque.");
+        }
+        movementItemRepository.findFirstByRouterIdOrderByMovementDateDesc(id)
+            .filter(item -> item.getMovement().getType() == MovementType.WITHDRAWAL)
+            .orElseThrow(() -> new ConflictException("Não há saída registrada para este roteador."))
+            .linkClient(clientCode);
     }
 }

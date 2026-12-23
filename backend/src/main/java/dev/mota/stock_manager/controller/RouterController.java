@@ -2,6 +2,7 @@ package dev.mota.stock_manager.controller;
 
 
 import dev.mota.stock_manager.dto.CreateRouterRequest;
+import dev.mota.stock_manager.dto.LinkClientRequest;
 
 import dev.mota.stock_manager.dto.response.RouterResponse;
 import dev.mota.stock_manager.enums.Status;
@@ -40,6 +41,12 @@ public class RouterController {
     @GetMapping
     public ResponseEntity<List<RouterResponse>> findAll() {
         return ResponseEntity.ok(routerService.findAll());
+    }
+
+    @PutMapping("/{id}/client")
+    public ResponseEntity<Map<String, String>> linkClient(@PathVariable UUID id, @RequestBody LinkClientRequest request) {
+        routerService.linkClient(id, request.clientCode());
+        return ResponseEntity.ok(Map.of("message", "Cliente vinculado ao roteador."));
     }
 
     @DeleteMapping("/{id}")

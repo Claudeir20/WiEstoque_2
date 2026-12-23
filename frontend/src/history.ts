@@ -16,6 +16,12 @@ export function itemLabel(item: Movement["items"][number]): string {
   return item.type === "PRODUCT" ? item.productName || "Material" : (item.model || "Roteador") + " · " + (item.assetNumber || "Sem patrimônio")
 }
 
+export function itemCategory(item: Movement["items"][number]): string {
+  if (item.type === "PRODUCT") return "Material"
+  const client = item.clientCode?.trim()
+  return client ? "Roteador · Cliente " + client : "Roteador"
+}
+
 export function filterHistory(movements: Movement[], filters: HistoryFilters): Movement[] {
   if (filters.startDate && filters.endDate && filters.startDate > filters.endDate) return []
   return movements.filter(m => {

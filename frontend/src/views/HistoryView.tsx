@@ -9,6 +9,7 @@ import {
 import { Badge, ExportButtons, Metric, PageHeader } from "../components/ui"
 import {
   filterHistory,
+  itemCategory,
   itemKey,
   itemLabel,
   summarizeHistory,
@@ -75,7 +76,7 @@ export default function HistoryView({
     items: m.items.map((i) => ({
       name: itemLabel(i),
       quantity: i.quantity,
-      category: i.type === "PRODUCT" ? "Material" : "Roteador",
+      category: itemCategory(i),
     })),
     observation: m.observation?.trim() || "",
     status: "Concluída",
@@ -103,6 +104,7 @@ export default function HistoryView({
                 Categoria: i.type === "PRODUCT" ? "Material" : "Roteador",
                 Item: itemLabel(i),
                 Quantidade: i.quantity,
+                "Código do cliente": i.clientCode?.trim() || "",
                 Observação: m.observation?.trim() || "",
                 Status: "Concluída",
               })),

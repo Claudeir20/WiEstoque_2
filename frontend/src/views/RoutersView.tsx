@@ -12,6 +12,7 @@ export type RouterRow = {
   status: string
   technician?: string
   since?: string
+  clientCode?: string
   returnedBy?: string
   returnedAt?: string
   returnReason?: string
@@ -21,12 +22,14 @@ export default function RoutersView({
   create,
   remove,
   hasHistory,
+  linkClient,
   busy,
 }: {
   routers: RouterRow[]
   create: () => void
   remove: (row: RouterRow) => void
   hasHistory: (id: string) => boolean
+  linkClient: (row: RouterRow) => void
   busy: boolean
 }) {
   const [search, setSearch] = useState("")
@@ -42,7 +45,7 @@ export default function RoutersView({
       (!status || r.status === status) &&
       (!model || r.model === model) &&
       (fold(
-        `${r.model} ${r.asset} ${r.serial} ${r.mac} ${r.technician ?? ""}`,
+        `${r.model} ${r.asset} ${r.serial} ${r.mac} ${r.technician ?? ""} ${r.clientCode ?? ""}`,
       ).includes(fold(search.trim())) ||
         (!!search.trim() &&
           r.mac
@@ -96,7 +99,7 @@ export default function RoutersView({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Modelo, patrimônio, série, MAC ou técnico"
+            placeholder="Patrimônio, série, MAC, técnico ou cliente"
           />
         </label>
         <label className="field">
@@ -167,7 +170,20 @@ export default function RoutersView({
                         {router.technician
                           ? `Com ${router.technician} desde ${router.since}`
                           : "Técnico não identificado"}
+                        {router.clientCode && ` · Cliente ${router.clientCode}`}
                       </small>
+                    )}
+                    {router.status !== "Estoque" && router.technician && (
+                      <button
+                        type="button"
+                        className="link-button"
+                        disabled={busy}
+                        onClick={() => linkClient(router)}
+                      >
+                        {router.clientCode
+                          ? "Alterar cliente"
+                          : "Vincular cliente"}
+                      </button>
                     )}
                     {router.status === "Estoque" && router.returnedBy && (
                       <small className="router-holder">
