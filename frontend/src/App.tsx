@@ -10,6 +10,7 @@ import {
 import Icon from "./components/Icon"
 import EditProductDialog from "./dialogs/EditProductDialog"
 import EditTechnicianDialog from "./dialogs/EditTechnicianDialog"
+import LinkClientDialog from "./dialogs/LinkClientDialog"
 import Registration from "./dialogs/Registration"
 import RemovalDialog, { type RemovalTarget } from "./dialogs/RemovalDialog"
 import { lastReturns, pendingReturns } from "./pendingReturns"
@@ -116,6 +117,12 @@ export default function App({
     null,
   )
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
+  const [linkingClient, setLinkingClient] = useState<{
+    id: string
+    name: string
+    technician: string
+    clientCode: string
+  } | null>(null)
   const [removal, setRemoval] = useState<RemovalTarget | null>(null)
   const [removalMessage, setRemovalMessage] = useState("")
   function hasHistory(kind: "products" | "routers", id: string) {
@@ -152,6 +159,7 @@ export default function App({
       mac: r.mac,
       status: r.status === "IN_STOCK" ? "Estoque" : "Fora de estoque",
       technician: holder?.technicianName ?? undefined,
+      clientCode: holder?.clientCode ?? undefined,
       since: holder?.since
         ? new Date(holder.since).toLocaleDateString("pt-BR")
         : undefined,
@@ -344,6 +352,16 @@ export default function App({
             }}
           />
         )}
+        {linkingClient && (
+          <LinkClientDialog
+            router={linkingClient}
+            close={() => setLinkingClient(null)}
+            saved={async () => {
+              setRemovalMessage("Cliente do roteador atualizado.")
+              await refresh()
+            }}
+          />
+        )}
         {editingProduct && (
           <EditProductDialog
             product={editingProduct}
@@ -505,6 +523,14 @@ export default function App({
               })
             }}
             hasHistory={(id) => hasHistory("routers", id)}
+            linkClient={(row) =>
+              setLinkingClient({
+                id: row.id,
+                name: row.model + " · " + row.asset,
+                technician: row.technician ?? "",
+                clientCode: row.clientCode ?? "",
+              })
+            }
             busy={loading || saving}
             create={() => setRegistration("routers")}
           />

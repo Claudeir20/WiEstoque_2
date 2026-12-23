@@ -11,6 +11,7 @@ export function pendingReturns(routers: Router[], movements: Movement[]) {
       technicianId: identified ? latest.technicianId : null,
       technicianName: identified ? latest.technicianName : null,
       since: identified ? latest.date : null,
+      clientCode: identified ? latest.items.find(i => i.routerId === router.id)?.clientCode?.trim() || null : null,
     }
   })
 }

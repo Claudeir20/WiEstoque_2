@@ -54,6 +54,18 @@ public class MovementItem {
         this.clientCode = clientCode;
     }
 
+    /** Vincula (ou remove, se vazio) o código do cliente de um roteador já retirado. */
+    public void linkClient(String code) {
+        if (type != MovementItemType.ROUTER) {
+            throw new IllegalArgumentException("Só roteadores podem ser vinculados a um cliente.");
+        }
+        String value = code == null ? "" : code.trim();
+        if (value.length() > 255) {
+            throw new IllegalArgumentException("O código do cliente deve ter até 255 caracteres.");
+        }
+        this.clientCode = value.isEmpty() ? null : value;
+    }
+
     static MovementItem forProduct(
             Movement movement,
             Product product,

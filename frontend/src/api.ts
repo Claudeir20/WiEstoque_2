@@ -36,6 +36,7 @@ export type Movement = {
     model: string | null
     assetNumber: string | null
     quantity: number
+    clientCode?: string | null
   }[]
 }
 const base = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "")

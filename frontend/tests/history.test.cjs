@@ -52,3 +52,10 @@ test('Items with identical names are grouped by ID, and routers remain individua
   assert.equal(result.length,3)
   assert.deepEqual(result.map(r => r.withdrawals).sort(),[1,2,3])
 })
+
+test('Router items show the linked client code', () => {
+  const { itemCategory } = loaded.exports
+  assert.equal(itemCategory({ type: 'ROUTER', clientCode: ' CLI-7 ' }), 'Roteador · Cliente CLI-7')
+  assert.equal(itemCategory({ type: 'ROUTER', clientCode: null }), 'Roteador')
+  assert.equal(itemCategory({ type: 'PRODUCT', clientCode: null }), 'Material')
+})
