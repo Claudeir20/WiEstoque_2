@@ -3,6 +3,7 @@ import { type Technician } from "../api"
 import Icon from "../components/Icon"
 import { Badge, QuantityInput } from "../components/ui"
 import { candidateUnavailable, type SearchCandidate } from "../movementSearch"
+import { formatDateInput, movementDateRange } from "../movementDate"
 import { pendingReturns } from "../pendingReturns"
 import { type MovementItem, type MovementType } from "../types"
 
@@ -19,6 +20,8 @@ export type MovementProps = {
   setMovementType: (value: MovementType) => void
   note: string
   setNote: (value: string) => void
+  movementDate: string
+  setMovementDate: (value: string) => void
   query: string
   setQuery: (value: string) => void
   items: MovementItem[]
@@ -96,7 +99,7 @@ export default function MovementView(props: MovementProps) {
             estoque.
           </p>
         </div>
-        <Badge tone="neutral">{new Date().toLocaleDateString("pt-BR")}</Badge>
+        <Badge tone="neutral">{formatDateInput(props.movementDate)}</Badge>
       </div>
 
       {props.submitted && (
@@ -168,6 +171,24 @@ export default function MovementView(props: MovementProps) {
               </select>
             </label>
           )}
+
+          <label className="field">
+            <span>Data da movimentação</span>
+            <input
+              type="date"
+              disabled={props.saving}
+              value={props.movementDate}
+              min={movementDateRange().min}
+              max={movementDateRange().max}
+              onChange={(event) => props.setMovementDate(event.target.value)}
+            />
+            {props.movementDate !== movementDateRange().max && (
+              <small className="field-hint">
+                Lançamento com data anterior a hoje. O registro fica no
+                histórico com o dia escolhido.
+              </small>
+            )}
+          </label>
 
           <fieldset className="field">
             <legend>Tipo</legend>
