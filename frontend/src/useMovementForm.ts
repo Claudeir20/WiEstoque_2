@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent, type MutableRefObject } from "react"
 import { api, type Product, type Router } from "./api"
+import { dateInput, movementDateError } from "./movementDate"
 import { searchMovementItems } from "./movementSearch"
 import type { MovementItem, MovementType } from "./types"
 
@@ -26,6 +27,7 @@ export function useMovementForm({
   const [technician, setTechnician] = useState("")
   const [entryOrigin, setEntryOrigin] = useState("Compra para reposição")
   const [note, setNote] = useState("Saída para instalação")
+  const [movementDate, setMovementDate] = useState(() => dateInput(new Date()))
   const [query, setQuery] = useState("")
   const [items, setItems] = useState<MovementItem[]>([])
   const [submitted, setSubmitted] = useState(false)
@@ -152,6 +154,11 @@ export function useMovementForm({
       setError("Selecione um técnico.")
       return
     }
+    const dateError = movementDateError(movementDate)
+    if (dateError) {
+      setError(dateError)
+      return
+    }
     savingRef.current = true
     setSaving(true)
     setError("")
@@ -164,6 +171,7 @@ export function useMovementForm({
         ],
         observation:
           movementType === "Entrada" ? entryOrigin + ": " + note : note,
+        date: movementDate,
         items: items.map((i) => ({
           type: i.type,
           productId: i.type === "PRODUCT" ? i.id : null,
@@ -173,6 +181,7 @@ export function useMovementForm({
         })),
       })
       setItems([])
+      setMovementDate(dateInput(new Date()))
       setSubmitted(true)
       try {
         await refresh()
@@ -221,6 +230,8 @@ export function useMovementForm({
     setEntryOrigin,
     note,
     setNote,
+    movementDate,
+    setMovementDate,
     query,
     setQuery,
     items,

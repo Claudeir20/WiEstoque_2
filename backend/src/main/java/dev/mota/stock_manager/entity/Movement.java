@@ -76,6 +76,14 @@ public class Movement {
         );
     }
 
+    /** Registra a movimentação em uma data anterior ao lançamento. */
+    public void occurredAt(LocalDateTime when) {
+        if (when == null || when.isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("A data da movimentação não pode ser futura.");
+        }
+        this.date = when;
+    }
+
     public void addProduct(
             Product product,
             int quantity

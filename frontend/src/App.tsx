@@ -427,6 +427,8 @@ export default function App({
             movementType={movement.movementType}
             setMovementType={movement.changeMovementType}
             note={movement.note}
+            movementDate={movement.movementDate}
+            setMovementDate={movement.setMovementDate}
             setNote={movement.setNote}
             query={movement.query}
             setQuery={movement.setQuery}
